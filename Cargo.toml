@@ -1,0 +1,61 @@
+[package]
+name = "laravel-initials-avatar"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT"
+authors = ["Özkan Özcan"]
+description = "OzSuite: initials avatars for Laravel Rust: PNG, SVG and Gravatar output from names and emails, themes, config section, view functions and responses"
+repository = "https://github.com/ozkanozcan/laravel-initials-avatar-rust"
+documentation = "https://docs.rs/laravel-initials-avatar"
+readme = "README.md"
+keywords = ["laravel", "avatar", "initials", "gravatar", "ozsuite"]
+categories = ["web-programming", "multimedia::images", "rendering"]
+include = [
+    "src/**",
+    "examples/**",
+    "tests/**",
+    "fonts/**",
+    "Cargo.toml",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "NOTICE",
+]
+
+[features]
+default = ["laravel", "png", "jpeg", "webp", "minijinja"]
+# PNG rendering (`to_base64`, `save`, `png`), through `ab_glyph` and `png`. Without it only SVG, initials and Gravatar work.
+png = ["dep:ab_glyph", "dep:png"]
+# JPEG export (needs `png`).
+jpeg = ["png", "dep:jpeg-encoder"]
+# WebP export, lossless (needs `png`).
+webp = ["png", "dep:image-webp"]
+# The Laravel Rust integration: config section, service provider, factory, responses.
+laravel = ["dep:laravel-rust"]
+# `avatar(..)`, `avatar_uri(..)`, `avatar_base64(..)` and `avatar_gravatar(..)` view functions (needs `laravel`).
+minijinja = ["laravel", "laravel-rust/minijinja"]
+
+[dependencies]
+laravel-rust = { version = "0.1", default-features = false, optional = true }
+ab_glyph = { version = "0.2", optional = true }
+png = { version = "0.18", optional = true }
+jpeg-encoder = { version = "0.7", optional = true }
+image-webp = { version = "0.2", optional = true }
+base64 = "0.22"
+deunicode = "1"
+sha2 = "0.10"
+thiserror = "2"
+
+[dev-dependencies]
+axum = { version = "0.8", default-features = false }
+png = "0.18"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+
+[[example]]
+name = "plain"
+required-features = ["png"]
+
+[[example]]
+name = "laravel"
+required-features = ["laravel", "png"]
