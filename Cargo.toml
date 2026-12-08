@@ -1,6 +1,6 @@
 [package]
 name = "laravel-initials-avatar"
-version = "0.1.1"
+version = "0.1.2"
 edition = "2024"
 rust-version = "1.99"
 license = "MIT"
@@ -37,7 +37,7 @@ laravel = ["dep:laravel-rust"]
 minijinja = ["laravel", "laravel-rust/minijinja"]
 
 [dependencies]
-laravel-rust = { version = ">=0.1, <0.3", default-features = false, optional = true }
+laravel-rust = { version = ">=0.1, <0.4", default-features = false, optional = true }
 ab_glyph = { version = "0.2", optional = true }
 png = { version = "0.18", optional = true }
 jpeg-encoder = { version = "0.7", optional = true }
